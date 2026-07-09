@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chrislehe Operations</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:#e2e8f0;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:260px;
+    height:100vh;
+    background:#020617;
+    border-right:1px solid rgba(255,255,255,0.05);
+    padding:30px 20px;
+    overflow-y:auto;
+}
+
+.logo{
+    margin-bottom:40px;
+}
+
+.logo h1{
+    font-size:22px;
+    color:#38bdf8;
+}
+
+.logo p{
+    color:#94a3b8;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.menu-title{
+    color:#64748b;
+    font-size:12px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+    letter-spacing:1px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#cbd5e1;
+    background:#0f172a;
+    padding:12px 14px;
+    border-radius:12px;
+    transition:0.3s;
+    font-size:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.menu a:hover{
+    background:#1e293b;
+    color:#38bdf8;
+    transform:translateX(5px);
+}
+
+/* MAIN */
+
+.main{
+    margin-left:260px;
+    padding:40px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+    gap:20px;
+}
+
+.search-box{
+    flex:1;
+    position:relative;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px 18px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    background:#1e293b;
+    color:#fff;
+    font-size:14px;
+}
+
+.search-box i{
+    position:absolute;
+    right:15px;
+    top:15px;
+    color:#64748b;
+}
+
+.user-box{
+    background:#1e293b;
+    padding:12px 18px;
+    border-radius:14px;
+    font-size:14px;
+}
+
+.section-title{
+    margin-bottom:25px;
+}
+
+.section-title h2{
+    font-size:28px;
+    margin-bottom:5px;
+}
+
+.section-title p{
+    color:#94a3b8;
+}
+
+.section-title{
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    padding-bottom:15px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:20px;
+    padding:25px;
+    position:relative;
+    overflow:hidden;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.04);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:#38bdf8;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at top,
+    rgba(56,189,248,0.15),
+    transparent);
+    opacity:0;
+    transition:0.3s;
+
+    pointer-events:none;
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+.card-icon{
+    width:60px;
+    height:60px;
+    border-radius:16px;
+    background:#0f172a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+    font-size:26px;
+    color:#38bdf8;
+}
+
+.card h3{
+    margin-bottom:10px;
+    font-size:20px;
+}
+
+.card p{
+    color:#94a3b8;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.tags{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.tags span{
+    background:#0f172a;
+    color:#38bdf8;
+    font-size:12px;
+    padding:6px 10px;
+    border-radius:999px;
+}
+
+.card a{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    background:#38bdf8;
+    color:#020617;
+    padding:12px 16px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.card a:hover{
+    background:#0ea5e9;
+    transform:scale(1.03);
+}
+
+.status{
+    position:absolute;
+    top:20px;
+    right:20px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#22c55e;
+    box-shadow:0 0 10px #22c55e;
+}
+
+.hidden{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+}
+
+.card button{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:none;
+    cursor:pointer;
+    background:#38bdf8;
+    color:#020617;
+    padding:12px 16px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.card button:hover{
+    background:#0ea5e9;
+    transform:scale(1.03);
+}
+
+.card{
+    position:relative;
+}
+
+.card a,
+.card button{
+    position:relative;
+    z-index:5;
+}
+
+.card::before{
+    pointer-events:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h1>Chrislehe Operations</h1>
+        <p>Accesos directos</p>
+    </div>
+
+    <div class="menu-title">
+        Categorías
+    </div>
+
+    <div class="menu">
+
+        <a href="#" onclick="filterCards('all')">
+
+    <i class="fa-solid fa-border-all"></i>
+    Todo
+
+</a>
+
+        <a href="#" onclick="filterCards('herramientas')"><i class="fa-solid fa-cloud"></i> Herramientas</a>
+        <a href="#" onclick="filterCards('social')"><i class="fa-solid fa-shield-halved"></i> Social</a>
+
+
+    </div>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Buscar consola...">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</div>
+
+<div class="user-box">
+Christopher Rodriguez
+</div>
+
+</div>
+
+<div class="section-title">
+
+<h2>Accesos de uso diario</h2>
+
+<p>
+Acceso rápido centralizado a plataformas y herramientas.
+</p>
+
+</div>
+
+<div class="grid" id="cardContainer">
+
+<!-- CARD -->
+ <!-- CHAT GPT -->
+
+<div class="card" data-category="herramientas">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-solid fa-link"></i>
+</div>
+
+<h3>ChatGPT</h3>
+
+<p>
+Chatbot de inteligencia artificial.
+</p>
+
+<div class="tags">
+<span>IA</span>
+<span>Consultas</span>
+</div>
+
+<a href="https://chatgpt.com/"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+<!-- iCloud -->
+
+<div class="card" data-category="herramientas">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-brands fa-apple"></i>
+</div>
+
+<h3>iCloud</h3>
+
+<p>
+Servicio de almacenamiento en la nube de Apple.
+</p>
+
+<div class="tags">
+<span>Calendario</span>
+<span>Notas</span>
+<span>Fotos</span>
+</div>
+
+<a href="https://www.icloud.com"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+<!-- Github -->
+
+<div class="card" data-category="herramientas">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-brands fa-github"></i>
+</div>
+
+<h3>Github</h3>
+
+<p>
+Servicio de alojamiento web.
+</p>
+
+<div class="tags">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+</div>
+
+<a href="https://github.com/"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+<!-- Spotify -->
+
+<div class="card" data-category="herramientas">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-brands fa-spotify"></i>
+</div>
+
+<h3>Spotify</h3>
+
+<p>
+Plataforma digital de streaming.
+</p>
+
+<div class="tags">
+<span>Música</span>
+<span>Podcast</span>
+</div>
+
+<a href="https://open.spotify.com/intl-es"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+<!-- Outlook -->
+
+<div class="card" data-category="herramientas">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-solid fa-envelope"></i>
+</div>
+
+<h3>Outlook</h3>
+
+<p>
+Correo eléctronico.
+</p>
+
+<div class="tags">
+<span>Email</span>
+</div>
+
+<a href="https://outlook.live.com/mail/0/"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+
+
+<!-- Facebook -->
+
+<div class="card" data-category="social">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-brands fa-facebook"></i>
+</div>
+
+<h3>Facebook</h3>
+
+<p>
+Red social para uso de página de negocio.
+</p>
+
+<div class="tags">
+<span>Publicaciones</span>
+<span>Marketing</span>
+</div>
+
+<a href="https://www.facebook.com/?locale=es_LA"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+<!-- Instagram -->
+
+<div class="card" data-category="social">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-brands fa-instagram"></i>
+</div>
+
+<h3>Instagram</h3>
+
+<p>
+Red social para ocio.
+</p>
+
+<div class="tags">
+<span>Fotos</span>
+<span>Reels</span>
+</div>
+
+<a href="https://www.instagram.com/?hl=es"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+<!-- Google -->
+
+<div class="card" data-category="herramientas">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-brands fa-google"></i>
+</div>
+
+<h3>Google</h3>
+
+<p>
+Motor de búsqueda.
+</p>
+
+<div class="tags">
+<span>Fotos</span>
+<span>Reels</span>
+</div>
+
+<a href="https://www.google.com/?hl=es"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+<!-- Google Gemini -->
+
+<div class="card" data-category="herramientas">
+
+<div class="status"></div>
+
+<div class="card-icon">
+<i class="fa-solid fa-diamond"></i>
+</div>
+
+<h3>Gemini</h3>
+
+<p>
+Inteligencia artificial de Google
+</p>
+
+<div class="tags">
+<span>IA</span>
+<span>Consultas</span>
+</div>
+
+<a href="https://gemini.google.com/"
+target="_blank">
+Abrir consola
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* =========================
+   BUSCADOR
+========================= */
+
+const searchInput =
+document.getElementById("searchInput");
+
+const cards =
+document.querySelectorAll(".card");
+
+searchInput.addEventListener("keyup", function(){
+
+    const value =
+    this.value.toLowerCase();
+
+    cards.forEach(card => {
+
+        const text =
+        card.innerText.toLowerCase();
+
+        if(text.includes(value)){
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+});
+
+</script>
+
+<script>
+
+function openConsole(url){
+    window.open(url, '_blank');
+}
+
+function filterCards(category){
+
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+
+        if(category === 'all'){
+
+            card.style.display = 'block';
+
+        }else{
+
+            if(card.dataset.category === category){
+
+                card.style.display = 'block';
+
+            }else{
+
+                card.style.display = 'none';
+
+            }
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
